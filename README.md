@@ -1,1 +1,1 @@
-# rbu.github.io
+# https://github.io
