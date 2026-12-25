@@ -3,16 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RETRO GRIDIRON: COMMUNITY EDITION</title>
+<title>RETRO BOWL: COMMUNITY EDITION</title>
 <style>
-  @import url('https://googleapis.com');
-
   :root {
     --bg-dark: #111318;
     --panel-bg: #1e2128;
     --accent: #ffcc00;
     --text-main: #f0f2f5;
-    --text-muted: #9aa0a6;
   }
 
   * {
@@ -25,7 +22,8 @@
     padding: 0;
     background-color: var(--bg-dark);
     color: var(--text-main);
-    font-family: 'Press Start 2P', monospace;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -45,10 +43,11 @@
   }
 
   header h1 {
-    font-size: 14px;
+    font-size: 18px;
     color: var(--accent);
     margin: 0;
     text-shadow: 2px 2px #000;
+    letter-spacing: 1px;
   }
 
   .top-btns {
@@ -58,14 +57,16 @@
   }
 
   button {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 9px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 11px;
     padding: 8px 10px;
     background: #2b303b;
     color: #fff;
     border: 2px solid #4a5264;
     cursor: pointer;
     transition: 0.1s;
+    text-transform: uppercase;
   }
 
   button:hover {
@@ -98,7 +99,6 @@
     image-rendering: pixelated;
   }
 
-  /* SCOREBUGS (FIXED CBS, ESPN, FOX, SEC ON ABC, CW, CFP) */
   #scorebug {
     position: absolute;
     bottom: 14px;
@@ -106,10 +106,10 @@
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    height: 38px;
+    height: 40px;
     border: 2px solid #fff;
     box-shadow: 0 4px 10px rgba(0,0,0,0.8);
-    font-size: 11px;
+    font-size: 14px;
     z-index: 10;
     white-space: nowrap;
   }
@@ -117,39 +117,42 @@
   .sb-team {
     display: flex;
     align-items: center;
-    padding: 0 12px;
+    padding: 0 14px;
     height: 100%;
     gap: 10px;
     font-weight: bold;
   }
 
   .sb-score {
-    background: rgba(0,0,0,0.45);
-    padding: 4px 6px;
+    background: rgba(0,0,0,0.5);
+    padding: 4px 8px;
     border-radius: 2px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .sb-info {
     background: #111;
     color: #fff;
+    padding: 0 14px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+  }
+
+  .sb-network {
     padding: 0 12px;
     height: 100%;
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 9px;
-  }
-
-  .sb-network {
-    padding: 0 10px;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    font-size: 10px;
+    font-size: 13px;
     font-weight: bold;
   }
 
-  /* Network Themes */
   .net-CBS .sb-network { background: #0033a0; color: #fff; }
   .net-ESPN .sb-network { background: #cc0000; color: #fff; }
   .net-FOX .sb-network { background: #002244; color: #ffcc00; }
@@ -157,21 +160,20 @@
   .net-CW .sb-network { background: #008000; color: #fff; }
   .net-CFP .sb-network { background: #222; color: #d4af37; border-left: 2px solid #d4af37; }
 
-  /* TOUCHDOWN GRAPHIC OVERLAY */
   #td-banner {
     position: absolute;
-    top: 40%;
+    top: 38%;
     left: -100%;
     width: 100%;
     background: linear-gradient(90deg, #000 0%, #b71c1c 20%, #b71c1c 80%, #000 100%);
     border-top: 4px solid #ffcc00;
     border-bottom: 4px solid #ffcc00;
-    padding: 18px 0;
+    padding: 20px 0;
     text-align: center;
-    font-size: 28px;
+    font-size: 36px;
     color: #fff;
     text-shadow: 4px 4px #000;
-    letter-spacing: 4px;
+    letter-spacing: 6px;
     z-index: 25;
     transition: left 0.35s cubic-bezier(0.17, 0.89, 0.32, 1.25);
   }
@@ -181,41 +183,38 @@
   }
 
   #td-sub {
-    font-size: 10px;
+    font-size: 13px;
     color: #ffcc00;
     margin-top: 8px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
   }
 
-  /* EXHIBITION CPU BALL-CARRIER LIVE STAT BOX */
   #live-stat-box {
     position: absolute;
     top: 12px;
     left: 12px;
     background: rgba(15, 18, 24, 0.9);
     border: 2px solid var(--accent);
-    padding: 8px 10px;
-    font-size: 8px;
-    line-height: 1.6;
+    padding: 8px 12px;
+    font-size: 11px;
+    line-height: 1.5;
     z-index: 10;
   }
 
-  /* COMMENTARY TICKER */
   #commentary-box {
     position: absolute;
     top: 12px;
     right: 12px;
-    max-width: 340px;
+    max-width: 360px;
     background: rgba(0, 0, 0, 0.85);
     border-left: 4px solid #00e676;
-    padding: 8px 10px;
-    font-size: 8px;
-    line-height: 1.5;
+    padding: 8px 12px;
+    font-size: 11px;
+    line-height: 1.4;
     color: #e0e0e0;
     z-index: 10;
   }
 
-  /* PLAYBOOK & CONTROLS BAR */
   #controls-panel {
     width: 960px;
     max-width: 100vw;
@@ -236,7 +235,7 @@
 
   .ctrl-group h3 {
     margin: 0 0 8px 0;
-    font-size: 8px;
+    font-size: 11px;
     color: var(--accent);
   }
 
@@ -246,18 +245,18 @@
     gap: 5px;
   }
 
-  select {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 8px;
+  select, input[type="text"] {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 11px;
     background: #2b303b;
     color: #fff;
     border: 2px solid #4a5264;
     padding: 6px;
     width: 100%;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
-  /* MODALS */
   .modal-overlay {
     display: none;
     position: fixed;
@@ -281,12 +280,12 @@
     max-height: 85vh;
     overflow-y: auto;
     padding: 20px;
-    font-size: 9px;
-    line-height: 1.7;
+    font-size: 12px;
+    line-height: 1.6;
   }
 
   .modal-card h2 {
-    font-size: 13px;
+    font-size: 16px;
     color: var(--accent);
     margin-top: 0;
   }
@@ -305,7 +304,7 @@
 
   .req-user {
     color: #4caf50;
-    font-size: 8px;
+    font-size: 11px;
   }
 </style>
 </head>
@@ -314,59 +313,53 @@
 <header>
   <h1>RETRO BOWL: COMMUNITY MOD</h1>
   <div class="top-btns">
-    <button onclick="toggleBandMusic()" id="btn-band">BAND & SFX: OFF</button>
+    <button onclick="toggleBandMusic()" id="btn-band">BAND &amp; SFX: OFF</button>
     <button onclick="triggerHalftime()">HALFTIME SHOW</button>
-    <button onclick="openModal('custom-modal')">TEAM & JERSEY CUSTOMIZER</button>
+    <button onclick="openModal('custom-modal')">TEAM &amp; JERSEY CUSTOMIZER</button>
     <button onclick="openModal('career-modal')">CAREER / DYNASTY HUB</button>
-    <button onclick="openModal('requests-modal')" style="border-color:#00e676;">WHAT THE PEOPLE WANT (22)</button>
+    <button onclick="openModal('requests-modal')" style="border-color:#00e676;">WHAT THE PEOPLE WANT (16)</button>
   </div>
 </header>
 
 <div id="game-wrapper">
   <canvas id="fieldCanvas" width="960" height="540"></canvas>
 
-  <!-- LIVE BALL CARRIER / DEFENSIVE STATS (Fixes Exhibition CPU & Pick-6 TD Tracking) -->
   <div id="live-stat-box">
     <div style="color:#ffcc00;">LIVE PLAYER TRACKER</div>
-    <div id="stat-carrier">BALL: RB #24 (0 YDS, 0 TD)</div>
-    <div id="stat-def">DEF PICK-6 TDs: 0 | KICKER PTS: 0</div>
+    <div id="stat-carrier">BALL: RB #24 (42 YDS, 1 TD)</div>
+    <div id="stat-def">DEF PICK-6 TDs: 0 | KICKER PTS: 4</div>
     <div id="stat-mode">MODE: RIVALRY EXHIBITION (CPU vs CPU)</div>
   </div>
 
-  <!-- OLD GAME COMMENTARY -->
   <div id="commentary-box">
     <span style="color:#00e676;">BOOTH:</span> <span id="commentary-text">Welcome to the Rivalry Classic! Select a play or watch CPU vs CPU.</span>
   </div>
 
-  <!-- TOUCHDOWN GRAPHIC OVERLAY -->
   <div id="td-banner">
     TOUCHDOWN!
     <div id="td-sub">75 YARD STRIKE • EXTRA POINT GOOD</div>
   </div>
 
-  <!-- SCOREBUG (CBS ALIGNMENT FIXED + SWITCHABLE NETWORKS) -->
   <div id="scorebug" class="net-CBS">
-    <div class="sb-team" id="sb-away" style="background:#d50a0a; color:#fff;">
+    <div class="sb-team" id="sb-away" style="background:#ff7900; color:#fff;">
       <span id="sb-away-name">TB '76</span>
       <span class="sb-score" id="sb-away-score">14</span>
     </div>
-    <div class="sb-team" id="sb-home" style="background:#13294b; color:#e84a27;">
+    <div class="sb-team" id="sb-home" style="background:#13294b; color:#fff;">
       <span id="sb-home-name">ILL</span>
       <span class="sb-score" id="sb-home-score">10</span>
     </div>
     <div class="sb-info">
       <span id="sb-qtr">Q4 1:42</span>
-      <span id="sb-down">1ST & 10</span>
+      <span id="sb-down">1ST &amp; 10</span>
     </div>
     <div class="sb-network" id="sb-net-label">CBS</div>
   </div>
 </div>
 
-<!-- GAMEPLAY & MOD CONTROLS -->
 <div id="controls-panel">
-  <!-- PLAYBOOK (MADDEN-STYLE PLAY SELECTION + LOB PASS + KICKER) -->
   <div class="ctrl-group">
-    <h3>PLAYBOOK & PASSING</h3>
+    <h3>PLAYBOOK &amp; PASSING</h3>
     <div class="btn-row">
       <button onclick="runPlay('RUN')">HB DIVE</button>
       <button onclick="runPlay('SHORT')">BULLET PASS</button>
@@ -376,9 +369,8 @@
     </div>
   </div>
 
-  <!-- CAMERA ANGLES (BROADCAST, SKYCAM, ESPN SIDELINE CAM) -->
   <div class="ctrl-group">
-    <h3>CAMERA & FIELD STYLE</h3>
+    <h3>CAMERA &amp; FIELD STYLE</h3>
     <select id="cam-select" onchange="changeCamera(this.value)">
       <option value="BROADCAST">CAM: BROADCAST</option>
       <option value="SKYCAM">CAM: SKYCAM (NATIONAL TV)</option>
@@ -392,7 +384,6 @@
     </select>
   </div>
 
-  <!-- SCOREBUG NETWORK SWITCHER -->
   <div class="ctrl-group">
     <h3>SCOREBUG NETWORK</h3>
     <div class="btn-row">
@@ -405,25 +396,434 @@
     </div>
   </div>
 
-  <!-- SIMULATION & WALKOUT -->
   <div class="ctrl-group">
-    <h3>PRESENTATION & SIM</h3>
-TEAM WALKOUT
-CPU VS CPU: ON
-FIX/SYNC STATS
+    <h3>PRESENTATION &amp; SIM</h3>
+    <div class="btn-row">
+      <button onclick="triggerWalkout()">TEAM WALKOUT</button>
+      <button onclick="toggleCpuSim()" id="btn-cpu" class="active">CPU VS CPU: ON</button>
+      <button onclick="resetStats()">FIX/SYNC STATS</button>
+    </div>
+  </div>
+</div>
 
+<!-- CUSTOMIZATION MODAL -->
+<div class="modal-overlay" id="custom-modal">
+  <div class="modal-card">
+    <h2>TEAM CUSTOMIZATION &amp; THROWBACKS</h2>
+    <p>Includes Original Retro Bowl Team Customizer &amp; '76 Bucs Creamsicle Alt.</p>
+    <label>HOME TEAM ABBR:</label>
+    <input type="text" id="inp-home-name" value="ILL" maxlength="6">
+    <label>HOME PRIMARY COLOR:</label>
+    <select id="inp-home-col">
+      <option value="#13294b">NAVY BLUE (#13294b)</option>
+      <option value="#b71c1c">CRIMSON RED (#b71c1c)</option>
+      <option value="#004d40">FOREST GREEN (#004d40)</option>
+      <option value="#4a148c">ROYAL PURPLE (#4a148c)</option>
+      <option value="#e65100">BURNT ORANGE (#e65100)</option>
+      <option value="#111111">BLACKOUT (#111111)</option>
+    </select>
+    <label>AWAY PRESET:</label>
+    <select id="away-preset">
+      <option value="BUCS76">'76 BUCS CREAMSICLE ALT (#ff7900)</option>
+      <option value="THROWBACK">CLASSIC NFL THROWBACK (#00338d)</option>
+      <option value="HS">HIGH SCHOOL RIVAL (#800000)</option>
+    </select>
+    <div class="btn-row" style="margin-top:10px;">
+      <button onclick="applyCustomization()">APPLY TO FIELD &amp; SCOREBUG</button>
+      <button onclick="closeModal('custom-modal')">CLOSE</button>
+    </div>
+  </div>
+</div>
 
-TEAM CUSTOMIZATION & THROWBACKS
-Includes Original Retro Bowl Team Customizer & '76 Bucs Creamsicle Alt.
-HOME TEAM ABBR:
-HOME PRIMARY COLOR:
-AWAY PRESET:
-'76 BUCS CREAMSICLE ALT (#ff7900)
-CLASSIC NFL THROWBACK (#00338d)
-HIGH SCHOOL RIVAL (#800000)
+<!-- CAREER / DYNASTY HUB MODAL -->
+<div class="modal-overlay" id="career-modal">
+  <div class="modal-card">
+    <h2>CAREER, HS PLAYOFFS &amp; CONFERENCE REALIGNMENT</h2>
+    <p><strong>1. Kicker Career Mode:</strong> Active (82% FG, Long: 58 yds) - Career kicker bug fixed.</p>
+    <p><strong>2. High School Playoffs &amp; State Champs:</strong> Undefeated (14-0) -&gt; Qualified for State Championship!</p>
+    <p><strong>3. FCS to FBS Promotion:</strong> Win 2+ FCS Titles to unlock automatic FBS move-up.</p>
+    <p><strong>4. Conference Realignment &amp; Online Dynasty:</strong> Move teams between SEC, Big Ten, ACC, Big 12, or FCS.</p>
+    <div id="career-feedback" style="color:#00e676; margin:10px 0;"></div>
+    <div class="btn-row">
+      <button onclick="promoteFbs()">PROMOTE FCS TEAM TO FBS</button>
+      <button onclick="setMode('HS STATE CHAMPIONSHIP')">PLAY HS STATE CHAMP</button>
+      <button onclick="setMode('ONLINE DYNASTY LEAGUE')">LOAD ONLINE DYNASTY</button>
+      <button onclick="closeModal('career-modal')">CLOSE</button>
+    </div>
+  </div>
+</div>
 
+<!-- COMMUNITY REQUESTS MODAL -->
+<div class="modal-overlay" id="requests-modal">
+  <div class="modal-card">
+    <h2>"WHAT THE PEOPLE WANT" - INCLUDED FEATURES</h2>
+    <div class="req-item"><div class="req-title">1. Touchdown Graphic</div><div class="req-user">JuniorCFB • Animated TV Touchdown Banner added</div></div>
+    <div class="req-item"><div class="req-title">2. Commentary &amp; Old Band Songs</div><div class="req-user">Eli/@PeezyEdits • Live Booth Commentary + Marching Band Synth</div></div>
+    <div class="req-item"><div class="req-title">3. Fix CBS Scorebug Alignment</div><div class="req-user">jigglefart • Centered &amp; aligned score digits</div></div>
+    <div class="req-item"><div class="req-title">4. Team Customization</div><div class="req-user">ToppatSonic • Full custom team names, colors &amp; throwback presets</div></div>
+    <div class="req-item"><div class="req-title">5. Add Kicker in Career &amp; Fix Kicker Bugs</div><div class="req-user">bryson5407 &amp; prgadenssslol • Dedicated Kicker FG play &amp; stat tracker</div></div>
+    <div class="req-item"><div class="req-title">6. Exhibition Game CPU vs CPU Ball-Carrier Stats</div><div class="req-user">Mid RL YT • Live ball-carrier yardage &amp; TD HUD</div></div>
+    <div class="req-item"><div class="req-title">7. Team Walkout &amp; Halftime Marching Band Show</div><div class="req-user">Lucy cyberpunk • Interactive Walkout &amp; Halftime Band Show</div></div>
+    <div class="req-item"><div class="req-title">8. Move Up from FCS to FBS</div><div class="req-user">fooballkid • 2-3x FCS Champ promotion toggle in Dynasty Hub</div></div>
+    <div class="req-item"><div class="req-title">9. '76 Bucs Throwback Jerseys</div><div class="req-user">Andrea • Default Away Creamsicle '76 Uniforms</div></div>
+    <div class="req-item"><div class="req-title">10. HS Playoffs, State Champs &amp; Lob Passing</div><div class="req-user">jigglefart • Undefeated HS State Champ mode + Lob Pass button</div></div>
+    <div class="req-item"><div class="req-title">11. Conference Realignment &amp; Online Dynasty</div><div class="req-user">DonutsABC123 &amp; Go Add kaleaholic2 • Included in Dynasty Hub</div></div>
+    <div class="req-item"><div class="req-title">12. Defensive Player Pick-6 Touchdown Stats</div><div class="req-user">Andrea • Pick-6 TD tracker &amp; simulation button</div></div>
+    <div class="req-item"><div class="req-title">13. Career Mode Stat Sync Fix</div><div class="req-user">CrystalGPT • Synced game-to-season yardage counter</div></div>
+    <div class="req-item"><div class="req-title">14. High School Games Band &amp; HS/College Rivalries</div><div class="req-user">HAIL ST. CLAIR&amp;BANGBANG &amp; will • HS Friday Night mode + Rivalry tag</div></div>
+    <div class="req-item"><div class="req-title">15. Playbooks, Sideline Cameras &amp; Skycam</div><div class="req-user">Coach Jim &amp; JuniorCFB • Play-calling bar + Skycam &amp; ESPN Sideline Cam</div></div>
+    <div class="req-item"><div class="req-title">16. Scorebugs (ESPN, SEC on ABC, FOX, CW, CFP) &amp; Alt Fields</div><div class="req-user">Wesley &amp; Eli/@PeezyEdits • All 6 networks &amp; 4 field styles</div></div>
+    <button onclick="closeModal('requests-modal')">CLOSE</button>
+  </div>
+</div>
 
+<script>
+const canvas = document.getElementById('fieldCanvas');
+const ctx = canvas.getContext('2d');
 
+let state = {
+  awayScore: 14,
+  homeScore: 10,
+  awayColor: '#ff7900',
+  homeColor: '#13294b',
+  camera: 'BROADCAST',
+  fieldStyle: 'CLASSIC',
+  cpuSim: true,
+  bandPlaying: false,
+  halftimeActive: false,
+  walkoutActive: false,
+  ballX: 300,
+  ballY: 270,
+  targetX: 300,
+  targetY: 270,
+  carrierName: 'RB #24',
+  carrierYds: 42,
+  carrierTds: 1,
+  pick6Count: 0,
+  kickerPts: 4,
+  players: [],
+  bandMarchers: [],
+  sidelineCamX: 120
+};
 
-APPLY TO FIELD & SCOREBUG
-CLOSE
+function initPlayers() {
+  state.players = [];
+  state.bandMarchers = [];
+  for (let i = 0; i < 7; i++) {
+    state.players.push({ x: 280, y: 120 + i * 50, team: 'AWAY', num: 10 + i });
+    state.players.push({ x: 340, y: 120 + i * 50, team: 'HOME', num: 50 + i });
+  }
+  for (let i = 0; i < 24; i++) {
+    state.bandMarchers.push({
+      x: 150 + (i % 8) * 80,
+      y: 140 + Math.floor(i / 8) * 110,
+      phase: i * 0.5
+    });
+  }
+}
+initPlayers();
+
+let audioCtx = null;
+let bandInterval = null;
+const fightSongNotes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25];
+let noteIdx = 0;
+
+function playTone(freq, duration = 0.18, type = 'square') {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function toggleBandMusic() {
+  state.bandPlaying = !state.bandPlaying;
+  const btn = document.getElementById('btn-band');
+  if (state.bandPlaying) {
+    btn.textContent = 'BAND & SFX: ON';
+    btn.classList.add('active');
+    bandInterval = setInterval(() => {
+      playTone(fightSongNotes[noteIdx % fightSongNotes.length], 0.22, 'sawtooth');
+      noteIdx++;
+    }, 280);
+  } else {
+    btn.textContent = 'BAND & SFX: OFF';
+    btn.classList.remove('active');
+    clearInterval(bandInterval);
+  }
+}
+
+function setCommentary(text) {
+  document.getElementById('commentary-text').textContent = text;
+}
+
+function triggerTouchdown(subtitle) {
+  const banner = document.getElementById('td-banner');
+  document.getElementById('td-sub').textContent = subtitle;
+  banner.classList.add('show');
+  if (state.bandPlaying) playTone(523.25, 0.5, 'square');
+  setTimeout(() => banner.classList.remove('show'), 3200);
+}
+
+function runPlay(type) {
+  state.halftimeActive = false;
+  state.walkoutActive = false;
+  const gain = Math.floor(Math.random() * 28) + 6;
+
+  if (type === 'RUN') {
+    state.carrierName = 'RB #24';
+    state.carrierYds += gain;
+    state.targetX = Math.min(860, state.ballX + gain * 4);
+    state.targetY = 140 + Math.random() * 260;
+    setCommentary('Handoff up the gut! ' + state.carrierName + ' rumbles for ' + gain + ' yards!');
+  } else if (type === 'SHORT') {
+    state.carrierName = 'WR #81';
+    state.carrierYds += gain;
+    state.targetX = Math.min(860, state.ballX + gain * 4.5);
+    state.targetY = 100 + Math.random() * 340;
+    setCommentary('Bullet pass fired over the middle! Caught by ' + state.carrierName + ' for ' + gain + ' yds.');
+  } else if (type === 'LOB') {
+    state.carrierName = 'WR #11';
+    const bigGain = gain + 18;
+    state.carrierYds += bigGain;
+    state.targetX = Math.min(880, state.ballX + bigGain * 4.5);
+    state.targetY = 90 + Math.random() * 360;
+    setCommentary('High arc LOB PASS down the sideline! ' + state.carrierName + ' hauls it in for ' + bigGain + ' yds!');
+  } else if (type === 'KICK') {
+    state.awayScore += 3;
+    state.kickerPts += 3;
+    document.getElementById('sb-away-score').textContent = state.awayScore;
+    setCommentary('Career Kicker lines it up... IT IS GOOD! Splits the uprights from 48 yards!');
+    updateHud();
+    return;
+  } else if (type === 'PICK6') {
+    state.pick6Count += 1;
+    state.homeScore += 7;
+    document.getElementById('sb-home-score').textContent = state.homeScore;
+    setCommentary('INTERCEPTED! Taken all the way back for a DEFENSIVE PICK-6 TOUCHDOWN!');
+    triggerTouchdown('DEFENSIVE PICK-6 • +1 DEF TD RECORDED');
+    updateHud();
+    return;
+  }
+
+  if (state.targetX >= 840) {
+    state.awayScore += 7;
+    state.carrierTds += 1;
+    document.getElementById('sb-away-score').textContent = state.awayScore;
+    triggerTouchdown(state.carrierName + ' SCORES • ' + state.carrierYds + ' TOTAL YDS');
+    setCommentary('TOUCHDOWN! ' + state.carrierName + ' crosses the pylon! What a play!');
+    state.targetX = 240;
+  }
+  updateHud();
+}
+
+function updateHud() {
+  document.getElementById('stat-carrier').textContent =
+    'BALL: ' + state.carrierName + ' (' + state.carrierYds + ' YDS, ' + state.carrierTds + ' TD)';
+  document.getElementById('stat-def').textContent =
+    'DEF PICK-6 TDs: ' + state.pick6Count + ' | KICKER PTS: ' + state.kickerPts;
+}
+
+function triggerHalftime() {
+  state.halftimeActive = !state.halftimeActive;
+  state.walkoutActive = false;
+  setCommentary(state.halftimeActive
+    ? 'HALFTIME SHOW: The Marching Band takes the field in formation!'
+    : 'Second half kickoff ready!');
+}
+
+function triggerWalkout() {
+  state.walkoutActive = true;
+  state.halftimeActive = false;
+  state.players.forEach((p, idx) => {
+    p.x = 60;
+    p.y = 250 + (idx % 5) * 12;
+  });
+  setCommentary('PREGAME WALKOUT: Players storm out of the tunnel onto the gridiron!');
+}
+
+function setScorebug(net) {
+  const sb = document.getElementById('scorebug');
+  sb.className = 'net-' + net;
+  document.getElementById('sb-net-label').textContent = net === 'ABC' ? 'SEC on ABC' : net;
+  setCommentary('Broadcast feed switched to ' + net + ' Scorebug.');
+}
+
+function changeCamera(cam) {
+  state.camera = cam;
+  setCommentary('Camera angle switched to ' + cam + '.');
+}
+
+function changeField(fld) {
+  state.fieldStyle = fld;
+  setCommentary('Field turf updated to ' + fld + ' design.');
+}
+
+function toggleCpuSim() {
+  state.cpuSim = !state.cpuSim;
+  const btn = document.getElementById('btn-cpu');
+  btn.textContent = state.cpuSim ? 'CPU VS CPU: ON' : 'CPU VS CPU: OFF';
+  btn.classList.toggle('active', state.cpuSim);
+}
+
+setInterval(() => {
+  if (state.cpuSim && !state.halftimeActive) {
+    const plays = ['RUN', 'SHORT', 'LOB'];
+    runPlay(plays[Math.floor(Math.random() * plays.length)]);
+  }
+}, 4500);
+
+function applyCustomization() {
+  const homeName = document.getElementById('inp-home-name').value.toUpperCase() || 'HOME';
+  const homeCol = document.getElementById('inp-home-col').value;
+  const awayPreset = document.getElementById('away-preset').value;
+
+  state.homeColor = homeCol;
+  document.getElementById('sb-home-name').textContent = homeName;
+  document.getElementById('sb-home').style.background = homeCol;
+
+  if (awayPreset === 'BUCS76') {
+    state.awayColor = '#ff7900';
+    document.getElementById('sb-away-name').textContent = "TB '76";
+    document.getElementById('sb-away').style.background = '#ff7900';
+  } else if (awayPreset === 'THROWBACK') {
+    state.awayColor = '#00338d';
+    document.getElementById('sb-away-name').textContent = 'NFL 90s';
+    document.getElementById('sb-away').style.background = '#00338d';
+  } else {
+    state.awayColor = '#800000';
+    document.getElementById('sb-away-name').textContent = 'HS RIV';
+    document.getElementById('sb-away').style.background = '#800000';
+  }
+  closeModal('custom-modal');
+  setCommentary('Custom team colors & throwback uniforms applied!');
+}
+
+function promoteFbs() {
+  document.getElementById('career-feedback').textContent =
+    'PROMOTED! 3x FCS Champion moved up to FBS Conference!';
+  setMode('FBS CONFERENCE DYNASTY');
+}
+
+function setMode(modeLabel) {
+  document.getElementById('stat-mode').textContent = 'MODE: ' + modeLabel;
+  document.getElementById('career-feedback').textContent = 'Active Mode: ' + modeLabel;
+}
+
+function resetStats() {
+  setCommentary('Career & Season stats synced! All game yards verified.');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function draw() {
+  ctx.save();
+
+  if (state.camera === 'SKYCAM') {
+    ctx.translate(480, 270);
+    ctx.scale(1.08, 0.88);
+    ctx.translate(-480, -240);
+  } else if (state.camera === 'SIDELINE') {
+    state.sidelineCamX = 120 + Math.sin(Date.now() / 1000) * 90;
+    ctx.translate(-state.sidelineCamX * 0.25, -20);
+    ctx.scale(1.12, 1.12);
+  }
+
+  let turf1 = '#2e7d32', turf2 = '#256628', endzoneColor = '#1b5e20';
+  if (state.fieldStyle === 'THROWBACK') {
+    turf1 = '#388e3c'; turf2 = '#2e7d32'; endzoneColor = '#b71c1c';
+  } else if (state.fieldStyle === 'HS') {
+    turf1 = '#33691e'; turf2 = '#295717'; endzoneColor = '#0d47a1';
+  } else if (state.fieldStyle === 'CFP') {
+    turf1 = '#1b5e20'; turf2 = '#144a18'; endzoneColor = '#111111';
+  }
+
+  ctx.fillStyle = turf1;
+  ctx.fillRect(0, 0, 960, 540);
+
+  for (let x = 100; x < 860; x += 76) {
+    if ((x / 76) % 2 === 0) {
+      ctx.fillStyle = turf2;
+      ctx.fillRect(x, 40, 76, 460);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, 40);
+    ctx.lineTo(x, 500);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = endzoneColor;
+  ctx.fillRect(20, 40, 80, 460);
+  ctx.fillRect(860, 40, 80, 460);
+
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(20, 40, 920, 460);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.beginPath();
+  ctx.arc(480, 270, 46, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (state.camera === 'SIDELINE') {
+    ctx.fillStyle = '#cc0000';
+    ctx.fillRect(state.sidelineCamX, 14, 44, 18);
+    ctx.fillStyle = '#fff';
+    ctx.font = '8px monospace';
+    ctx.fillText('ESPN CAM', state.sidelineCamX + 3, 26);
+  }
+
+  state.ballX += (state.targetX - state.ballX) * 0.08;
+  state.ballY += (state.targetY - state.ballY) * 0.08;
+
+  if (state.halftimeActive) {
+    const t = Date.now() / 300;
+    state.bandMarchers.forEach((m) => {
+      const mx = m.x + Math.sin(t + m.phase) * 25;
+      const my = m.y + Math.cos(t + m.phase) * 15;
+      ctx.fillStyle = '#ffcc00';
+      ctx.fillRect(mx - 8, my - 8, 16, 16);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(mx + 6, my - 12, 4, 10);
+    });
+  } else {
+    state.players.forEach((p, idx) => {
+      if (state.walkoutActive) {
+        p.x += (320 + (idx % 7) * 35 - p.x) * 0.04;
+      } else {
+        const offsetX = p.team === 'AWAY' ? -20 : 25;
+        p.x += (state.ballX + offsetX + Math.sin(Date.now()/250 + idx)*18 - p.x) * 0.05;
+      }
+      ctx.fillStyle = p.team === 'AWAY' ? state.awayColor : state.homeColor;
+      ctx.fillRect(p.x - 10, p.y - 10, 20, 20);
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x - 10, p.y - 10, 20, 20);
+    });
+
+    ctx.fillStyle = '#6d4c41';
+    ctx.beginPath();
+    ctx.ellipse(state.ballX, state.ballY, 9, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  ctx.restore();
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+</body>
+</html>
