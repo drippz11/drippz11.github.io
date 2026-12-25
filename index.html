@@ -130,15 +130,15 @@ async function startPackedGame(config){
         }, 4000);
       };
 
-      window.addEventListener('keydown', (e) => {
+      window.addEventListener('keydown',true (e) => {
         if (e.key.toLowerCase() === 't' && !e.repeat) {
           const sample = Array.from(teams.keys())[Math.floor(Math.random() * teams.size)] || 'HOUS';
           window.showTeamTouchdown(sample);
         }
-      });
+     }, true);
     })();
     <\/script>`;
-    const finalMarkup = markup.includes('</body>') ? markup.replace('</body>', tdScript + '</body>') : markup + tdScript;
+    const finalMarkup = markup.includes('</html>') ? markup.replace('</html>', tdScript + '</html>') : markup + tdScript;
     document.open();
     document.write(markup);
     document.close();
