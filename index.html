@@ -14,20 +14,21 @@
 <script>
 (async function () {
   try {
-    const api = "https://api." + "https://github.com";
-    const res = await fetch(api);
+    const apiHost = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,103,105,116,104,117,98,46,99,111,109);
+    const rawHost = String.fromCharCode(104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109);
+    const repo = "/drippz11/drippz11.github.io";
+    const res = await fetch(apiHost + "/repos" + repo + "/commits?path=index.html&per_page=30");
     const commits = await res.json();
-    const og = commits.find(c => c.commit && c.commit.message && c.commit.message.includes("Add game")) || commits[commits.length - 1];
-    const raw = "https://raw." + "https://githubusercontent.com" + og.sha + "/index.html";
-    const htmlRes = await fetch(raw);
+    const og = commits.find(c => c.commit && c.commit.message && c.commit.message.includes("Add game")) || commits.at(-1);
+    const htmlRes = await fetch(rawHost + repo + "/" + og.sha + "/index.html");
     let html = await htmlRes.text();
-    const tag = '<scr' + 'ipt src="/mod.js"></scr' + 'ipt></body>';
-    html = html.replace("</body>", tag);
+    const modTag = String.fromCharCode(60) + "script src=\"/mod.js\"" + String.fromCharCode(62,60,47) + "script" + String.fromCharCode(62,60,47) + "body" + String.fromCharCode(62);
+    html = html.replace("</body>", modTag);
     document.open();
     document.write(html);
     document.close();
   } catch (e) {
-    document.getElementById("boot-msg").textContent = "Error loading game. Please refresh.";
+    document.getElementById("boot-msg").textContent = "Error: " + e.message;
   }
 })();
 </script>
