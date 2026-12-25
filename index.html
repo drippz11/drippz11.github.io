@@ -70,6 +70,75 @@ async function startPackedGame(config){
     // A fresh parser reproduces the original startup, including the support
     // dialog, deferred H2H modules, native keyboard and GameMaker load hook.
     // No iframe, changed origin, synthetic load event or unsafe eval.
+      const tdScript = `<script>
+    (async function initCustomTDBanner() {
+      const teams = new Map();
+      try {
+        const res = await fetch('html5game/Teams.txt');
+        const text = await res.text();
+        for (const line of text.split(/\\r?\\n/)) {
+          const cols = line.split('\\t');
+          if (cols.length >= 11 && !isNaN(cols[0])) {
+            const name = cols[1].trim();
+            const tla = cols[2].trim().toUpperCase();
+            const primary = cols[7].replace('$', '#').trim();
+            const secondary = cols[8].replace('$', '#').trim();
+            teams.set(tla, { name, tla, primary, secondary });
+            teams.set(name.toUpperCase(), { name, tla, primary, secondary });
+          }
+        }
+      } catch (e) { console.warn('Could not load Teams.txt', e); }
+
+      function createBanner() {
+        if (document.getElementById('espn-td-banner')) return;
+        const banner = document.createElement('div');
+        banner.id = 'espn-td-banner';
+        Object.assign(banner.style, {
+          position: 'fixed', bottom: '28px', left: '50%',
+          transform: 'translateX(-50%) translateY(150%)',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          minWidth: '340px', padding: '10px 24px', borderRadius: '6px',
+          background: 'linear-gradient(135deg, #c8102e 0%, #6b0818 100%)',
+          borderBottom: '4px solid #ffffff', boxShadow: '0 8px 24px rgba(0,0,0,0.75)',
+          color: '#ffffff', fontFamily: 'system-ui, -apple-system, sans-serif',
+          zIndex: '999999', transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+          pointerEvents: 'none'
+        });
+        banner.innerHTML = \`
+          <div>
+            <div id="espn-td-team" style="font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:0.95;">HOUSTON</div>
+            <div style="font-size:28px;font-weight:900;letter-spacing:1.5px;line-height:1.05;font-style:italic;">TOUCHDOWN</div>
+          </div>
+          <div id="espn-td-badge" style="margin-left:20px;font-size:22px;font-weight:900;padding:4px 10px;border-radius:4px;background:rgba(0,0,0,0.35);">HOU</div>
+        \`;
+        document.body.appendChild(banner);
+      }
+
+      window.showTeamTouchdown = function(teamKey) {
+        createBanner();
+        const banner = document.getElementById('espn-td-banner');
+        const key = (teamKey || '').toUpperCase().trim();
+        const t = teams.get(key) || { name: key || 'TOUCHDOWN', tla: key.slice(0, 4) || 'TD', primary: '#c8102e', secondary: '#ffffff' };
+        banner.style.background = \`linear-gradient(135deg, \${t.primary} 0%, #111111 140%)\`;
+        banner.style.borderBottomColor = t.secondary;
+        document.getElementById('espn-td-team').textContent = t.name;
+        document.getElementById('espn-td-badge').textContent = t.tla;
+        banner.style.transform = 'translateX(-50%) translateY(0)';
+        clearTimeout(window._tdTimer);
+        window._tdTimer = setTimeout(() => {
+          banner.style.transform = 'translateX(-50%) translateY(150%)';
+        }, 4000);
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 't' && !e.repeat) {
+          const sample = Array.from(teams.keys())[Math.floor(Math.random() * teams.size)] || 'HOUS';
+          window.showTeamTouchdown(sample);
+        }
+      });
+    })();
+    <\/script>`;
+    const finalMarkup = markup.includes('</body>') ? markup.replace('</body>', tdScript + '</body>') : markup + tdScript;
     document.open();
     document.write(markup);
     document.close();
