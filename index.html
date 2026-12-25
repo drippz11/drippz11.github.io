@@ -14,18 +14,20 @@
 <script>
 (async function () {
   try {
-    const res = await fetch('https://github.com');
+    const api = "https://api." + "https://github.com";
+    const res = await fetch(api);
     const commits = await res.json();
-    const og = commits.find(c => c.commit && c.commit.message && c.commit.message.includes('Add game')) || commits[commits.length - 1];
-    const rawUrl = 'https://githubusercontent.com' + og.sha + '/index.html';
-    const htmlRes = await fetch(rawUrl);
+    const og = commits.find(c => c.commit && c.commit.message && c.commit.message.includes("Add game")) || commits[commits.length - 1];
+    const raw = "https://raw." + "https://githubusercontent.com" + og.sha + "/index.html";
+    const htmlRes = await fetch(raw);
     let html = await htmlRes.text();
-    html = html.replace('document.write(markup);', 'document.write(markup.replace("</body>", "<script src=\\"/mod.js\\"><\\/script></body>"));');
+    const tag = '<scr' + 'ipt src="/mod.js"></scr' + 'ipt></body>';
+    html = html.replace("</body>", tag);
     document.open();
     document.write(html);
     document.close();
   } catch (e) {
-    document.getElementById('boot-msg').textContent = 'Error loading game. Please refresh.';
+    document.getElementById("boot-msg").textContent = "Error loading game. Please refresh.";
   }
 })();
 </script>
