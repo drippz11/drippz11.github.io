@@ -1,6 +1,5 @@
 (function () {
   if (document.getElementById('rb-mod-root')) return;
-
   const css = [
     "#rb-mod-root * { box-sizing: border-box; font-family: 'Courier New', monospace; user-select: none; }",
     "#rb-mod-toggle { position: fixed; top: 10px; right: 10px; z-index: 999999; background: #111318; color: #ffcc00; border: 2px solid #ffcc00; padding: 8px 12px; font-size: 11px; font-weight: bold; cursor: pointer; border-radius: 4px; }",
@@ -33,7 +32,6 @@
     "canvas.cam-sideline { transform: scale(1.18) translateY(-3%); transition: transform 0.3s; }"
   ].join("\n");
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-
   const el = (tag, attrs, kids) => {
     const n = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(k => {
@@ -46,7 +44,6 @@
     if (kids) kids.forEach(c => n.appendChild(c));
     return n;
   };
-
   const toggleBtn = el('button', { id: 'rb-mod-toggle', text: 'MOD MENU' });
   const boothSpan = el('span', { id: 'rbm-booth', text: "TFM's Retro Bowl Ultimate Community Mod Loaded!" });
   const ticker = el('div', { id: 'rbm-ticker' }, [el('span', { style: 'color:#00e676;font-weight:bold;', text: 'BOOTH: ' }), boothSpan]);
