@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TFM&#39;s Retro Bowl Ultimate</title>
-<meta name="description" content="TFM&#39;s Retro Bowl Ultimate fan project, with college and pro football, Coach Mode, Career, Exhibition and online Head to Head. Independent of New Star Games.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>TFM's Retro Bowl Ultimate</title>
+<meta name="description" content="TFM's Retro Bowl Ultimate fan project, with college and pro football, Coach Mode, Career, Exhibition and online Head to Head. Independent of New Star Games.">
 <link rel="canonical" href="https://rbcollege27.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="TFM&#39;s Retro Bowl Ultimate">
-<meta property="og:title" content="TFM&#39;s Retro Bowl Ultimate">
-<meta property="og:description" content="TFM&#39;s Retro Bowl Ultimate fan project, with college and pro football, Coach Mode, Career, Exhibition and online Head to Head. Independent of New Star Games.">
+<meta property="og:site_name" content="TFM's Retro Bowl Ultimate">
+<meta property="og:title" content="TFM's Retro Bowl Ultimate">
+<meta property="og:description" content="TFM's Retro Bowl Ultimate fan project, with college and pro football, Coach Mode, Career, Exhibition and online Head to Head. Independent of New Star Games.">
 <meta property="og:url" content="https://rbcollege27.com/">
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="/beta/manifest.webmanifest?v=ultimate-d15f625f4b" />
@@ -15,7 +15,7 @@
 <link rel="icon" href="/icons/favicon-32.png?v=d15f625f4b" type="image/png" sizes="32x32" />
 <link rel="icon" href="/icons/icon-512.png?v=d15f625f4b" type="image/png" sizes="512x512" />
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=d15f625f4b" sizes="180x180" />
-<meta name="theme-color" content="#392751" /><style>html,body{margin:0;min-height:100%;background:#392751;color:#fff;font:600 16px system-ui,sans-serif}main{min-height:100vh;display:grid;place-content:center;text-align:center;padding:16px;box-sizing:border-box}button{font:inherit;padding:10px 20px}h1{font-size:clamp(20px,5vw,32px);margin:0}a{color:#a4d4ff}main p{margin:8px 0}</style></head><body><main><h1>TFM&#39;s Retro Bowl Ultimate</h1><p>Coach Mode • Career • Exhibition • College and NFL Head to Head</p><p><a href="https://rbcollege27.com/about/">About the project</a></p><p id="rbc27-pack-status" role="status">Loading TFM&#39;s Retro Bowl Ultimate…</p><button id="rbc27-pack-retry" hidden onclick="location.reload()">Retry</button></main><script>async function decodeGamePack(config,id,key){
+<meta name="theme-color" content="#392751" /><style>html,body{margin:0;min-height:100%;background:#392751;color:#fff;font:600 16px system-ui,sans-serif}main{min-height:100vh;display:grid;place-content:center;text-align:center;padding:16px;box-sizing:border-box}button{font:inherit;padding:10px 20px}h1{font-size:clamp(20px,5vw,32px);margin:0}a{color:#a4d4ff}main p{margin:8px 0}</style></head><body><main><h1>TFM's Retro Bowl Ultimate</h1><p>Coach Mode • Career • Exhibition • College and NFL Head to Head</p><p><a href="https://rbcollege27.com/about/">About the project</a></p><p id="rbc27-pack-status" role="status">Loading TFM's Retro Bowl Ultimate…</p><button id="rbc27-pack-retry" hidden onclick="location.reload()">Retry</button></main><script>async function decodeGamePack(config,id,key){
   let meta=config.packs[id];
   if(!meta)throw new Error("Unknown game pack");
   if(meta.compressed && typeof DecompressionStream!=="function"){
@@ -42,10 +42,8 @@ async function startPackedGame(config){
     if(!window.isSecureContext||!window.crypto?.subtle)throw new Error(name+" requires HTTPS");
     const key=crypto.subtle.importKey("raw",Uint8Array.from(atob(config.key),c=>c.charCodeAt(0)),{name:"AES-GCM"},false,["decrypt"]);
     const ready=document.readyState==="complete"?Promise.resolve():new Promise(resolve=>window.addEventListener("load",resolve,{once:true}));
-    // Fetch and decrypt only at startup, never in the gameplay/render loop.
     const nav=window.navigator||{}, ua=nav.userAgent||"";
     const apple=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&nav.maxTouchPoints>1);
-    // Keep the legacy unpacking fallback and normal Apple startup concurrency.
     const constrained=typeof DecompressionStream!=="function";
     const pageBytes=await decodeGamePack(config,config.page,key);
     let completed=0, next=0, failure=null;
@@ -57,7 +55,17 @@ async function startPackedGame(config){
           urls.set(id,URL.createObjectURL(new Blob([source],{type:"text/javascript"})));
           status.textContent="Loading "+name+"… "+Math.round(++completed*100/config.scripts.length)+"%";
         }catch(error){failure=error;}
-        const tdScript = [
+      }
+    }
+    await Promise.all(Array.from({length:constrained?1:apple?2:4},()=>worker()));
+    if(failure)throw failure;
+    await ready;
+    const template=new TextDecoder().decode(pageBytes);
+    const markup=template.replace(/__RBC27_PACK_(p[0-9a-z]+)__/g,(_,id)=>{
+      if(!urls.has(id))throw new Error("Missing game script pack");
+      return urls.get(id);
+    });
+    const tdScript = [
       '<style>',
       '#espn-td-bar {',
       '  position: fixed; left: 0; bottom: 13%; width: 100%; height: 16%;',
@@ -138,7 +146,3 @@ async function startPackedGame(config){
       '    };',
       '    return src;',
       '  };',
-      '  window.addEventListener("keydown", e => { if (e.key.toLowerCase() === "t" && !e.repeat) { const k = Array.from(teams.keys()); window.showTD(k[Math.floor(Math.random() * k.length)] || "HOUSTON"); } }, true);',
-      '})();',
-      '<\/script>'
-    ].join('\n');
