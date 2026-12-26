@@ -80,3 +80,56 @@ btnFg.onclick = () => { fgs++; syncStats(); };
 btnFbs.onclick = () => { mode = 'FBS PROMOTED'; syncStats(); };
 btnHs.onclick = () => { mode = 'HS STATE CHAMP'; syncStats(); };
 })();
+(function () {
+  const st = document.createElement('style');
+  st.textContent = `
+    #espn-td-bar {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%) scaleX(0);
+      transform-origin: left center; width: 420px; max-width: 92vw; height: 46px;
+      background: linear-gradient(90deg, #0033a0 0%, #0044cc 75%, #111 100%);
+      border: 2px solid #fff; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; z-index: 999999; font-family: Arial, sans-serif; color: #fff;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.9); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none; overflow: hidden;
+    }
+    #espn-td-bar.active { transform: translateX(-50%) scaleX(1); }
+    #espn-td-left { display: flex; flex-direction: column; justify-content: center; }
+    #espn-td-team { font-size: 9px; font-weight: 800; letter-spacing: 1px; color: #dbeafe; text-transform: uppercase; }
+    #espn-td-main { font-size: 20px; font-weight: 900; font-style: italic; letter-spacing: 1.5px; line-height: 1.05; text-shadow: 2px 2px 0 #000; }
+    #espn-td-ball {
+      width: 54px; height: 32px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1 65%, #64748b 100%);
+      border: 2px solid #fff; display: flex; align-items: center; justify-content: center;
+      color: #0033a0; font-weight: 900; font-size: 11px; box-shadow: -4px 0 12px rgba(0,0,0,0.6);
+    }
+  `;
+  document.head.appendChild(st);
+
+  const bar = document.createElement('div');
+  bar.id = 'espn-td-bar';
+  bar.innerHTML = '<div id="espn-td-left"><div id="espn-td-team">TOUCHDOWN</div><div id="espn-td-main">TOUCHDOWN</div></div><div id="espn-td-ball">TD</div>';
+  document.body.appendChild(bar);
+
+  window.playEspnTouchdown = function (teamName, playerLine, teamColor) {
+    const teamEl = document.getElementById('espn-td-team');
+    const mainEl = document.getElementById('espn-td-main');
+    const ballEl = document.getElementById('espn-td-ball');
+    const col = teamColor || '#0033a0';
+    bar.style.background = 'linear-gradient(90deg, ' + col + ' 0%, ' + col + ' 78%, #111 100%)';
+    ballEl.style.color = col;
+    teamEl.textContent = teamName || 'COLLEGE FOOTBALL';
+    mainEl.textContent = 'TOUCHDOWN';
+    bar.classList.add('active');
+    setTimeout(() => {
+      if (playerLine) {
+        teamEl.textContent = playerLine;
+        mainEl.style.fontSize = '15px';
+        mainEl.textContent = teamName || 'TOUCHDOWN';
+      }
+    }, 2600);
+    setTimeout(() => {
+      bar.classList.remove('active');
+      mainEl.style.fontSize = '20px';
+    }, 5200);
+  };
+})();
